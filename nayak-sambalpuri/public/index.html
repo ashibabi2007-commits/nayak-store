@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayak Sambalpuri Bastralaya</title>
+  <meta name="description" content="Manufacturer Of Sambalpuri cotton and silk saree. Buy authentic Sambalpuri sarees online." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪡</text></svg>" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">NS</div>
+        <div class="brand-text">
+          <h1 id="storeName">Nayak Sambalpuri Bastralaya</h1>
+          <p id="storeTagline" class="tagline">Manufacturer Of Sambalpuri cotton and silk saree</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener" title="Chat on WhatsApp">💬 WhatsApp</a>
+        <button id="cartBtn" class="cart-btn" aria-label="Open cart">
+          🛒 Cart <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="header-bar">
+      <input id="searchInput" class="search" type="search" placeholder="Search sarees…" />
+      <nav id="categoryNav" class="category-nav"></nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h2>Authentic Sambalpuri Handloom Sarees</h2>
+      <p>Cotton &amp; Silk — woven by tradition, delivered to your door.</p>
+      <a href="#catalog" class="hero-cta">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <main id="catalog" class="catalog">
+    <div id="productGrid" class="product-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      <p>No products found. Please check back soon.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h3 id="fStoreName">Nayak Sambalpuri Bastralaya</h3>
+        <p id="fTagline" class="tagline">Manufacturer Of Sambalpuri cotton and silk saree</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📞 <a id="fPhone" href="tel:9337424250">9337424250</a></p>
+        <p>💬 <a id="fWa" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+      <div>
+        <h4>Visit / Address</h4>
+        <p id="fAddress">Sindurpank Chowk, Dist-Sambalpur, Odisha</p>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> Nayak Sambalpuri Bastralaya. All rights reserved.</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="cartOverlay" class="overlay" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button id="cartClose" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div id="cartEmpty" class="cart-empty">Your cart is empty.</div>
+    <div class="cart-footer">
+      <div class="cart-total-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+      <button id="checkoutBtn" class="primary-btn full" disabled>Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product quick view -->
+  <div id="productModal" class="modal" hidden>
+    <div class="modal-card product-modal">
+      <button id="productClose" class="icon-btn modal-close">✕</button>
+      <div class="product-view">
+        <div class="pv-gallery">
+          <img id="pvMain" class="pv-main" alt="" />
+          <div id="pvThumbs" class="pv-thumbs"></div>
+        </div>
+        <div class="pv-info">
+          <span id="pvCat" class="card-cat"></span>
+          <h3 id="pvName"></h3>
+          <div id="pvPrice" class="pv-price"></div>
+          <p id="pvDesc" class="pv-desc"></p>
+          <div class="pv-qty">
+            <button id="pvMinus" type="button">−</button><span id="pvQty">1</span><button id="pvPlus" type="button">+</button>
+          </div>
+          <button id="pvAdd" class="primary-btn full">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div id="checkoutModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="checkoutClose" class="icon-btn modal-close">✕</button>
+      <h3>Checkout</h3>
+
+      <div class="checkout-grid">
+        <div>
+          <h4>Order Summary</h4>
+          <div id="checkoutItems" class="checkout-items"></div>
+          <div class="cart-total-row big"><span>Total</span><strong id="checkoutTotal">₹0</strong></div>
+
+          <h4 style="margin-top:18px">Your Details</h4>
+          <label>Name *<input id="cName" type="text" required /></label>
+          <label>Phone *<input id="cPhone" type="tel" required /></label>
+          <label>Address<input id="cAddress" type="text" placeholder="Shipping address" /></label>
+        </div>
+
+        <div class="pay-box">
+          <h4>Pay via QR</h4>
+          <p class="pay-note">Scan the QR with any UPI app (GPay, PhonePe, Paytm) and then place your order.</p>
+          <div id="qrContainer" class="qr-container">
+            <img id="qrImg" alt="Payment QR" />
+          </div>
+          <p id="upiNote" class="upi-note"></p>
+          <p id="qrFallback" class="qr-fallback" hidden>
+            No UPI QR configured — please use the store's uploaded QR or pay via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <button id="placeOrderBtn" class="primary-btn full">Place Order</button>
+      <p id="orderMsg" class="order-msg" hidden></p>
+    </div>
+  </div>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>

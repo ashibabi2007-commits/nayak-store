@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Nayak Sambalpuri Bastralaya</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Login -->
+  <section id="loginView" class="login-view">
+    <div class="login-card">
+      <div class="login-brand">NS</div>
+      <h2>Nayak Sambalpuri Bastralaya</h2>
+      <p class="login-sub">Admin Panel</p>
+      <form id="loginForm">
+        <label>Password<input id="loginPass" type="password" required /></label>
+        <button class="primary-btn full" type="submit">Login</button>
+      </form>
+      <p id="loginErr" class="login-err" hidden></p>
+      <a class="login-back" href="/">← Back to store</a>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashView" class="dash-view" hidden>
+    <header class="admin-header">
+      <div class="admin-brand">
+        <span class="login-brand small">NS</span>
+        <div>
+          <strong>Nayak Sambalpuri Bastralaya</strong>
+          <div class="admin-sub">Admin Dashboard</div>
+        </div>
+      </div>
+      <div class="admin-header-actions">
+        <a class="ghost-btn" href="/" target="_blank">View Store ↗</a>
+        <button id="logoutBtn" class="ghost-btn">Logout</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs">
+      <button class="tab active" data-tab="products">📦 Products</button>
+      <button class="tab" data-tab="add">➕ Add Product</button>
+      <button class="tab" data-tab="orders">🧾 Orders</button>
+      <button class="tab" data-tab="settings">⚙️ Store Settings</button>
+      <button class="tab" data-tab="security">🔒 Password</button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- Products -->
+      <div class="tab-panel active" data-panel="products">
+        <h3>Manage Products</h3>
+        <div id="adminProductList" class="admin-product-list"></div>
+      </div>
+
+      <!-- Add product -->
+      <div class="tab-panel" data-panel="add">
+        <h3>Add New Product</h3>
+        <form id="addForm" class="admin-form" enctype="multipart/form-data">
+          <label>Product Photos *<input type="file" name="images" accept="image/*" multiple required /></label>
+          <label>Product Name *<input type="text" name="name" required placeholder="e.g. Sambalpuri Cotton Saree - Red" /></label>
+          <div class="two-col">
+            <label>Price (₹) *<input type="number" name="price" min="0" step="1" required placeholder="16000" /></label>
+            <label>Sale Price (₹)<input type="number" name="salePrice" min="0" step="1" placeholder="14700 (optional)" /></label>
+          </div>
+          <label>Category
+            <select name="category">
+              <option>Cotton Saree</option>
+              <option>Silk Saree</option>
+              <option>Handloom Saree</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Description<textarea name="description" rows="4" placeholder="Fabric, work, length, blouse piece, etc."></textarea></label>
+          <button class="primary-btn" type="submit">Save Product</button>
+          <p id="addMsg" class="form-msg" hidden></p>
+        </form>
+      </div>
+
+      <!-- Orders -->
+      <div class="tab-panel" data-panel="orders">
+        <h3>Orders</h3>
+        <div id="adminOrderList" class="admin-order-list"></div>
+      </div>
+
+      <!-- Settings -->
+      <div class="tab-panel" data-panel="settings">
+        <h3>Store Settings</h3>
+        <form id="settingsForm" class="admin-form" enctype="multipart/form-data">
+          <label>Store Name<input type="text" name="storeName" /></label>
+          <label>Tagline<input type="text" name="tagline" /></label>
+          <label>Contact Number<input type="tel" name="contact" /></label>
+          <label>Address<textarea name="address" rows="2"></textarea></label>
+          <label>UPI ID (for auto QR at checkout)
+            <input type="text" name="upiId" placeholder="e.g. 9337424250@paytm" />
+          </label>
+          <label>Payment QR Image (upload your own)
+            <input type="file" name="qrImage" accept="image/*" />
+          </label>
+          <div id="currentQrWrap" class="current-qr" hidden>
+            <span>Current QR:</span>
+            <img id="currentQr" alt="Current QR" />
+          </div>
+          <button class="primary-btn" type="submit">Save Settings</button>
+          <p id="settingsMsg" class="form-msg" hidden></p>
+        </form>
+      </div>
+
+      <!-- Security -->
+      <div class="tab-panel" data-panel="security">
+        <h3>Change Admin Password</h3>
+        <form id="pwForm" class="admin-form">
+          <label>Current Password<input type="password" name="current" required /></label>
+          <label>New Password<input type="password" name="newPassword" required minlength="4" /></label>
+          <button class="primary-btn" type="submit">Update Password</button>
+          <p id="pwMsg" class="form-msg" hidden></p>
+        </form>
+        <div class="hint-box">
+          <strong>Tip for the store owner:</strong> Your products, photos and settings are saved on the server and will remain until you delete them. Always change the default password after first login.
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Edit product modal -->
+  <div id="editModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="editClose" class="icon-btn modal-close">✕</button>
+      <h3>Edit Product</h3>
+      <form id="editForm" class="admin-form" enctype="multipart/form-data">
+        <label>Current Photos (tick to remove)</label>
+        <div id="editGallery" class="edit-gallery"></div>
+        <label>Add more photos<input type="file" name="images" accept="image/*" multiple /></label>
+        <label>Product Name *<input type="text" name="name" required /></label>
+        <div class="two-col">
+          <label>Price (₹) *<input type="number" name="price" min="0" step="1" required /></label>
+          <label>Sale Price (₹)<input type="number" name="salePrice" min="0" step="1" placeholder="optional" /></label>
+        </div>
+        <label>Category
+          <select name="category">
+            <option>Cotton Saree</option><option>Silk Saree</option>
+            <option>Handloom Saree</option><option>Other</option>
+          </select>
+        </label>
+        <label>Description<textarea name="description" rows="4"></textarea></label>
+        <input type="hidden" name="removeImages" id="editRemove" />
+        <button class="primary-btn" type="submit">Save Changes</button>
+        <p id="editMsg" class="form-msg" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

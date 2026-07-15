@@ -1,0 +1,83 @@
+[
+  {
+    "id": "b4c9db90-67ce-4374-9f5f-03dd15b7fbd2",
+    "name": "Exclusive Sky Blue Khandua Silk Saree with Elephant Pallu",
+    "price": 16000,
+    "salePrice": 14700,
+    "description": "Sky blue body with blue border chakra tribal design and exclusive elephant pallu. Material: 4-ply mulberry silk. With blouse piece.",
+    "category": "Silk Saree",
+    "images": [
+      "/uploads/1784135269186-49c8d514.jpg",
+      "/uploads/1784135269189-0f597808.jpg",
+      "/uploads/1784135269191-2272ba02.jpg",
+      "/uploads/1784135269193-e2d531a6.jpg",
+      "/uploads/1784135269194-d7c89b0c.jpg"
+    ],
+    "image": "/uploads/1784135269186-49c8d514.jpg",
+    "createdAt": 1784135269197
+  },
+  {
+    "id": "8a547754-8317-48d4-b189-9a90b62b3f64",
+    "name": "White Kathiphara Fish Turtle Buti with Elephant Pallu Khandua Silk Saree",
+    "price": 16000,
+    "salePrice": 14040,
+    "description": "White kathiphara fish and turtle buti with exclusive elephant pallu khandua silk saree. Material: 4-ply mulberry silk. With blouse piece.",
+    "category": "Silk Saree",
+    "images": [
+      "/uploads/1784135352173-74fbb8b1.jpg",
+      "/uploads/1784135352179-43c0bdb7.jpg",
+      "/uploads/1784135352182-267533e9.jpg",
+      "/uploads/1784135352187-b679a33f.jpg",
+      "/uploads/1784135352189-834cb305.jpg"
+    ],
+    "image": "/uploads/1784135352173-74fbb8b1.jpg",
+    "createdAt": 1784135352192
+  },
+  {
+    "id": "a52f7a06-ebcb-4dff-af93-631f8f9143bc",
+    "name": "Black Kathiphara with Body Design (Patle Pallu) Khandua Silk Saree",
+    "price": 17000,
+    "salePrice": 14690,
+    "description": "Black kathiphara with body design (patle pallu) khandua silk saree. Material: 4-ply mulberry silk. With blouse piece.",
+    "category": "Silk Saree",
+    "images": [
+      "/uploads/1784135464216-abf2752b.jpeg",
+      "/uploads/1784135464219-95e265d5.jpeg",
+      "/uploads/1784135464222-064150ce.jpeg"
+    ],
+    "image": "/uploads/1784135464216-abf2752b.jpeg",
+    "createdAt": 1784135464224
+  },
+  {
+    "id": "93b83061-80c2-48bc-a364-9f52c129851b",
+    "name": "Yellow Body with Red Border Anji Tira Design Khandua Silk Saree",
+    "price": 13000,
+    "salePrice": 10270,
+    "description": "Yellow body with red border anji tira design khandua silk saree. Material: 3-ply mulberry silk. Without blouse piece.",
+    "category": "Silk Saree",
+    "images": [
+      "/uploads/1784135742188-41ccfddd.jpeg",
+      "/uploads/1784135742191-69475577.jpeg",
+      "/uploads/1784135742194-174e495f.jpeg",
+      "/uploads/1784135742199-5fb0726e.jpeg"
+    ],
+    "image": "/uploads/1784135742188-41ccfddd.jpeg",
+    "createdAt": 1784135742202
+  },
+  {
+    "id": "f597a4a1-0d30-4539-82be-b7f1c14cc0c6",
+    "name": "White Cream Body with Red Single Pasapali Border Plain Buti Khandua Silk Saree",
+    "price": 14000,
+    "salePrice": 11180,
+    "description": "White cream body with red single pasapali border plain buti khandua silk saree. Material: 3-ply mulberry silk. With blouse piece.",
+    "category": "Silk Saree",
+    "images": [
+      "/uploads/1784135889617-692a1e80.jpeg",
+      "/uploads/1784135889622-9db84af5.jpeg",
+      "/uploads/1784135889624-bd1d5960.jpeg",
+      "/uploads/1784135889630-51457925.jpeg"
+    ],
+    "image": "/uploads/1784135889617-692a1e80.jpeg",
+    "createdAt": 1784135889633
+  }
+]
